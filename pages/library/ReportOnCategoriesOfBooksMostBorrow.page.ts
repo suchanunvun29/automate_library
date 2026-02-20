@@ -1,0 +1,69 @@
+import { Page, expect } from "@playwright/test";
+
+export class ReportMostBorrowedBooksPage {
+  readonly page: Page;
+
+  constructor(page: Page) {
+    this.page = page;
+  }
+
+  // Selectors
+  private readonly typeContainer = "#select2-report_type-container";
+  private readonly searchButton = ".searchReportCategory";
+  private readonly exportButton = 'role=button[name="download ส่งออก"]';
+  private readonly dropdownItem = ".dropdown-menu .dropdown-item";
+  private readonly borrowerType = "#borrowerType";
+
+  async selectBorrowerType(typeName: string) {
+    await this.page.locator(this.borrowerType).selectOption(typeName);
+  }
+
+  async selectReportType(typeName: string) {
+    await this.page.locator(this.typeContainer).click();
+    await this.page.getByRole("treeitem", { name: typeName }).click();
+  }
+
+  async selectAcademicYear(year: string) {
+    await this.page.locator("#select2-academic_year-container").click();
+    await this.page.getByRole("treeitem", { name: year }).click();
+  }
+
+  async selectSemester(term: string) {
+    await this.page.locator("#select2-semester-container").click();
+    await this.page.getByRole("treeitem", { name: term }).click();
+  }
+
+  async selectMonth(monthName: string) {
+    await this.page.getByLabel("", { exact: true }).click();
+    await this.page.getByRole("treeitem", { name: monthName }).click();
+  }
+
+  async selectDay(dateStr: string) {
+    await this.page.getByRole("textbox", { name: "วันที่" }).click();
+    await this.page.getByLabel(dateStr).click();
+  }
+
+  async clickSearch() {
+    await this.page.locator(this.searchButton).click();
+    await this.page.waitForLoadState("networkidle");
+  }
+
+  async downloadReport(format: "Excel" | "PDF") {
+    await this.page.locator(this.exportButton).click();
+
+    // สร้าง Promise รอการ download ไปพร้อมกับการคลิก
+    const downloadPromise = this.page.waitForEvent("download");
+    await this.page
+      .locator(this.dropdownItem)
+      .filter({ hasText: format })
+      .click();
+    const download = await downloadPromise;
+
+    // ตรวจสอบนามสกุลไฟล์
+    const ext = format === "Excel" ? ".xlsx" : ".pdf";
+    expect(download.suggestedFilename()).toContain(ext);
+
+    await this.page.waitForLoadState("networkidle");
+    return download;
+  }
+}
