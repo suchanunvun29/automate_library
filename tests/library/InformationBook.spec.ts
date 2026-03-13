@@ -67,3 +67,5 @@ test("test add book", async ({ page }) => {
   await bookPage.waitLoading();
   await page.getByRole("button", { name: "close Close" }).click();
 });
+
+//ผ่าน

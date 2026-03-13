@@ -11,6 +11,7 @@ test.describe("Report Book Information - Printing & Search", () => {
 
   test("Book Spine & Barcode printing", async ({ page }) => {
     await reportPage.search("ห้องสมุดประถมวัย", "ชื่อหนังสือ");
+
     await reportPage.selectFirstRow();
     await reportPage.printAction("all");
 
@@ -54,3 +55,7 @@ test.describe("Report Book Information - Printing & Search", () => {
     }
   });
 });
+
+//แก้
+//await this.page.locator("#sLibrary").selectOption(libraryName);
+//Select option locator('#sLibrary')

@@ -25,3 +25,5 @@ test.describe("Damage and Loss Report Tests", () => {
     expect(pdfDownload.suggestedFilename()).toContain(".pdf");
   });
 });
+
+//แก้ ไม่เปิด play wright

@@ -84,3 +84,5 @@ test("manage book category", async ({ page }) => {
   await page.waitForLoadState("networkidle");
   await base.waitForModal("#modal_success", "ลบข้อมูลหมวดหนังสือ");
 });
+
+//ผ่านน

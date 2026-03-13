@@ -7,8 +7,6 @@ export class BorrowReturnReportPage {
   readonly borrowerTypeSelect: Locator;
   readonly searchButton: Locator;
   readonly wordSearchInput: Locator;
-  readonly dateFromInput: Locator;
-  readonly dateToInput: Locator;
   readonly exportButton: Locator;
 
   constructor(page: Page) {
@@ -17,8 +15,6 @@ export class BorrowReturnReportPage {
     this.borrowerTypeSelect = page.getByRole("textbox", { name: "นักเรียน" });
     this.searchButton = page.getByRole("button", { name: "search ค้นหา" });
     this.wordSearchInput = page.locator("#word_of_search");
-    this.dateFromInput = page.locator("#date_of_search_from");
-    this.dateToInput = page.locator("#date_of_search_to");
     this.exportButton = page.getByRole("button", { name: "download ส่งออก" });
   }
 
@@ -39,8 +35,23 @@ export class BorrowReturnReportPage {
   }
 
   async fillDateRange(from: string, to: string) {
-    await this.dateFromInput.fill(from);
-    await this.dateToInput.fill(to);
+    await this.page.evaluate((date) => {
+      const parent = document.querySelector(
+        "#date_of_search_from",
+      )?.parentElement;
+      parent
+        ?.querySelector("input[name='borrow_date']")
+        ?.setAttribute("value", date);
+    }, from);
+
+    await this.page.evaluate((date) => {
+      const parent =
+        document.querySelector("#date_of_search_to")?.parentElement;
+      parent
+        ?.querySelector("input[name='borrow_date']")
+        ?.setAttribute("value", date);
+    }, to);
+
     await this.page.mouse.click(0, 0);
   }
 
@@ -55,3 +66,5 @@ export class BorrowReturnReportPage {
     return await downloadPromise;
   }
 }
+
+//หน้าใหม่ยังโหลดไม่เสร็จ หรือ drop down ยังโหลดไม่เสร็จ

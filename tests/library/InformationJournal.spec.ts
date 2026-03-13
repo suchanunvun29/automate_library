@@ -41,3 +41,7 @@ test("test add book", async ({ page }) => {
     await closeBtn.click();
   }
 });
+
+//แก้
+// await closeBtn.click();
+//Click getByRole('button', { name: 'close ปิด' })

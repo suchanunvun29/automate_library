@@ -54,3 +54,8 @@ test("Report Library Access By Class", async ({ page }) => {
 
   expect(pdfFileAll.suggestedFilename()).toContain(".pdf");
 });
+
+//แก้
+//.getByLabel("17/02/")
+//.click();
+//Click getByRole('row', { name: '15/02/2026 16/02/2026 17/02/' }).getByLabel('17/02/')

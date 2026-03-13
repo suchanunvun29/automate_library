@@ -55,6 +55,7 @@ export class ReportMostBorrowedBooksPage {
     const downloadPromise = this.page.waitForEvent("download");
     await this.page
       .locator(this.dropdownItem)
+
       .filter({ hasText: format })
       .click();
     const download = await downloadPromise;
@@ -67,3 +68,5 @@ export class ReportMostBorrowedBooksPage {
     return download;
   }
 }
+
+//คาดว่าแดงเพราะ play wright ไม่กดปุ่ม drop drow หรือ กดแล้วแต่เกินเวลาที่กดเมนูใน drop down

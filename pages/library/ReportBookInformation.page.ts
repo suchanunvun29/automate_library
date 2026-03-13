@@ -26,7 +26,7 @@ export class ReportBookPage {
 
   async goto() {
     await this.page.goto(
-      `${getDomain()}/GeneralManagement/ReportBookInformation#`,
+      `${getDomain()}/GeneralManagement/ReportBookInformation`,
     );
     await this.waitForLoading();
   }
@@ -37,8 +37,9 @@ export class ReportBookPage {
   }
 
   async search(libraryName: string, searchType: string, keyword?: string) {
-    await this.librarySelect.click();
-    await this.page.getByRole("treeitem", { name: libraryName }).click();
+    // await this.librarySelect.click();
+    await this.page.locator("#sLibrary").selectOption(libraryName);
+    // await this.page.getByRole("treeitem", { name: libraryName }).click();
 
     await this.searchTypeSelect.click();
     await this.page.getByRole("treeitem", { name: searchType }).click();
@@ -48,11 +49,12 @@ export class ReportBookPage {
     }
 
     await this.searchButton.click();
+    await this.page.waitForLoadState("networkidle");
     await this.waitForLoading();
   }
 
   async selectFirstRow() {
-    await this.page.getByRole("row").nth(1).getByRole("checkbox").check();
+    await this.page.getByRole("row").first().getByRole("checkbox").check();
   }
 
   async printAction(mode: "all" | "barcode" | "spine" | "spineLC") {
@@ -72,3 +74,4 @@ export class ReportBookPage {
     await this.waitForLoading();
   }
 }
+//คาดว่าข้อมูลใน Dropdown ยังโหลดไม่เสร็จ

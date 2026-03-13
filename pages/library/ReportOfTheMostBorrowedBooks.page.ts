@@ -45,8 +45,15 @@ export class ReportMostBorrowedBooksPage {
   }
 
   async clickSearch() {
-    await this.page.locator(this.searchButton).click();
-    await this.page.waitForLoadState("networkidle");
+    const btn = this.page.locator("button").filter({ hasText: "ค้นหา" });
+    await btn.waitFor({ state: "visible" });
+    await btn.click();
+
+    // แทนที่จะใช้ networkidle ให้รอ Loading Dialog หายไปจะแม่นยำกว่า
+    await this.page
+      .locator(".loadingdlg")
+      .waitFor({ state: "hidden" })
+      .catch(() => {});
   }
 
   /**
@@ -70,3 +77,5 @@ export class ReportMostBorrowedBooksPage {
     return download;
   }
 }
+
+//คาดว่าแดงเพราะ play wright ไม่กดปุ่ม drop drow หรือ กดแล้วแต่เกินเวลาที่กดเมนูใน drop down

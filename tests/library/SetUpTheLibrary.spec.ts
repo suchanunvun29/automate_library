@@ -19,3 +19,4 @@ test("test add book", async ({ page }) => {
   await base.waitForModal("#modal_success", "บันทึกข้อมูลเรียบร้อย");
   await page.getByRole("button", { name: "close ปิด" }).click();
 });
+//ผ่าน

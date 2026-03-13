@@ -59,3 +59,5 @@ export class DamageAndLossPage {
     return await downloadPromise;
   }
 }
+
+//Server ปฏิเสธการเชื่อมต่อ หรือส่ง HTTP
